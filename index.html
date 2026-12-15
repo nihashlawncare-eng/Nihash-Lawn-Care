@@ -9,6 +9,22 @@
     gtag('js', new Date());
     gtag('config', 'AW-18635748087');
   </script>
+<!-- Event snippet for Request quote conversion page
+In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+<script>
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18635748087/lm-LCLvg2swdEPflm7ZF',
+      'event_callback': callback
+  });
+  return false;
+}
+</script>
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -307,7 +323,7 @@
 
           <div class="hero-actions">
             <a class="btn btn-green" href="tel:+19417185484">Call (941) 718-5484</a>
-            <a class="btn btn-dark" href="sms:+19417185484">Text for a Free Estimate</a>
+          <a class="btn btn-dark" href="sms:+19417185484" onclick="gtag_report_conversion();">Text for a Free Estimate</a>
           </div>
 
           <div class="hero-note">
