@@ -507,10 +507,41 @@ function gtag_report_conversion(url) {
             <img src="assets/IMG_9364.png" alt="Residential lawn service">
             <div class="gallery-label">Lawn Maintenance</div>
           </div>
-          <div class="gallery-card">
-            <img src="assets/IMG_2130.png" alt="Professional lawn maintenance">
-            <div class="gallery-label">Hedge Trimming</div>
-          </div>
+          <div class="gallery-card" style="position:relative;overflow:hidden;">
+
+  <img id="hedgePhoto"
+    src="assets/IMG_2130.png"
+    alt="Professional hedge and shrub trimming"
+    style="width:100%;height:100%;object-fit:cover;">
+
+  <button type="button"
+    aria-label="Previous photo"
+    onclick="switchHedge()"
+    style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:#0009;color:white;border:0;border-radius:50%;padding:10px;z-index:5;cursor:pointer;">
+    &#10094;
+  </button>
+
+  <button type="button"
+    aria-label="Next photo"
+    onclick="switchHedge()"
+    style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:#0009;color:white;border:0;border-radius:50%;padding:10px;z-index:5;cursor:pointer;">
+    &#10095;
+  </button>
+
+  <div class="gallery-label">
+    Hedge &amp; Shrub Trimming
+  </div>
+
+  <script>
+    function switchHedge() {
+      const photo = document.getElementById('hedgePhoto');
+      photo.src = photo.getAttribute('src') === 'assets/IMG_2130.png'
+        ? 'IMG_9769.png'
+        : 'assets/IMG_2130.png';
+    }
+  </script>
+
+</div>
         </div>
         
       </div>
