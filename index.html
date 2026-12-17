@@ -678,7 +678,7 @@ Details: ${details}`;
 
   const businessPhone = "19417185484";
   const separator = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?";
-
+gtag_report_conversion();
   window.location.href =
     "sms:+" + businessPhone + separator + "body=" + encodeURIComponent(message);
 });
