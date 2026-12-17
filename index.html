@@ -468,10 +468,41 @@ function gtag_report_conversion(url) {
             <img src="assets/IMG_6650.png" alt="Clean lawn edging">
             <div class="gallery-label">Clean Edging</div>
           </div>
-          <div class="gallery-card">
-            <img src="assets/IMG_7548.png" alt="Maintained Florida lawn">
-            <div class="gallery-label">Property Maintenance</div>
-          </div>
+          <div class="gallery-card" style="position:relative;overflow:hidden;">
+
+  <img id="propertyPhoto"
+    src="assets/IMG_7548.png"
+    alt="Residential property maintenance"
+    style="width:100%;height:100%;object-fit:cover;">
+
+  <button type="button"
+    aria-label="Previous photo"
+    onclick="switchProperty()"
+    style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:#0009;color:white;border:0;border-radius:50%;width:32px;height:32px;cursor:pointer;z-index:10;">
+    &#10094;
+  </button>
+
+  <button type="button"
+    aria-label="Next photo"
+    onclick="switchProperty()"
+    style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:#0009;color:white;border:0;border-radius:50%;width:32px;height:32px;cursor:pointer;z-index:10;">
+    &#10095;
+  </button>
+
+  <div class="gallery-label">
+    Property Maintenance
+  </div>
+
+  <script>
+    function switchProperty() {
+      const photo = document.getElementById('propertyPhoto');
+      photo.src = photo.getAttribute('src') === 'assets/IMG_7548.png'
+        ? 'IMG_5437.png'
+        : 'assets/IMG_7548.png';
+    }
+  </script>
+
+</div>
           <div class="gallery-card">
             <img src="assets/IMG_9364.png" alt="Residential lawn service">
             <div class="gallery-label">Lawn Maintenance</div>
