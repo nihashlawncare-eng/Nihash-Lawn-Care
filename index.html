@@ -491,14 +491,14 @@ function gtag_report_conversion(url) {
 
   <button type="button"
     aria-label="Previous photo"
-    onclick="switchProperty()"
+    onclick="switchProperty(-1)"
     style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:#0009;color:white;border:0;border-radius:50%;width:32px;height:32px;cursor:pointer;z-index:10;">
     &#10094;
   </button>
 
   <button type="button"
     aria-label="Next photo"
-    onclick="switchProperty()"
+    onclick="switchProperty(1)"
     style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:#0009;color:white;border:0;border-radius:50%;width:32px;height:32px;cursor:pointer;z-index:10;">
     &#10095;
   </button>
@@ -508,13 +508,20 @@ function gtag_report_conversion(url) {
   </div>
 
   <script>
-    function switchProperty() {
-      const photo = document.getElementById('propertyPhoto');
-      photo.src = photo.getAttribute('src') === 'assets/IMG_7548.png'
-        ? 'IMG_5437.png'
-        : 'assets/IMG_7548.png';
-    }
-  </script>
+const propertyPhotos = [
+  'assets/IMG_7548.png',
+  'IMG_5437.png',
+  'IMG_0667.png',
+  'IMG_7037.png'
+];
+
+let propertyIndex = 0;
+
+function switchProperty(direction = 1) {
+  propertyIndex = (propertyIndex + direction + propertyPhotos.length) % propertyPhotos.length;
+  document.getElementById('propertyPhoto').src = propertyPhotos[propertyIndex];
+}
+</script>
 
 </div>
           <div class="gallery-card">
