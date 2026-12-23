@@ -201,6 +201,9 @@ function gtag_report_conversion(url) {
 .gallery-card:first-child{
   grid-row:auto;
 }
+    .gallery-card:last-of-type {
+  grid-column: 1 / -1;
+}
     .gallery-card img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
     .gallery-card:hover img{transform:scale(1.035)}
     .gallery-card::after{
